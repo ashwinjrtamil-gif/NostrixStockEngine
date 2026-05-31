@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./nostrix-icon.svg" />
+    <link rel="apple-touch-icon" href="./nostrix-icon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Nostrix | Financial Browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="page-shell">
+    <header class="site-topbar">
+      <div class="brand">
+        <img class="brand-mark" src="./nostrix-icon.svg" alt="N" />
+        <div>
+          <div class="brand-title">Nostrix</div>
+          <div class="brand-subtitle">Financial browser</div>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a class="site-link" data-nav-link href="./index.html">Dashboard</a>
+        <a class="site-link" data-nav-link href="./chart.html">Chart</a>
+        <a class="site-link" data-nav-link href="./markets.html">Markets</a>
+        <a class="site-link" data-nav-link href="./screener.html">Screener</a>
+        <a class="site-link" data-nav-link href="./world-watch.html">World Watch</a>
+        <a class="site-link" data-nav-link href="./fundamentals.html">Fundamentals</a>
+        <a class="site-link" data-nav-link href="./news-hub.html">News Hub</a>
+        <a class="site-link" data-nav-link href="./commodities.html">Commodities</a>
+        <a class="site-link" data-nav-link href="./browser.html">Browser</a>
+        <a class="site-link" data-nav-link href="./terminal.html">Terminal</a>
+        <a class="site-link" data-nav-link href="./paper.html">Paper trade</a>
+        <button class="site-link" data-theme-btn title="Cycle theme" style="cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,0.03);color:var(--text);font-size:0.85rem;padding:6px 10px;border-radius:10px;">Theme</button>
+      </nav>
+    </header>
+
+    <main class="browser-layout">
+      <section class="browser-panel">
+        <div class="browser-toolbar">
+          <div class="browser-addressbar">
+            <input id="browserTarget" type="text" placeholder="Search ticker, paste a finance URL, or type a query" />
+            <button id="browserGo" class="action-btn buy" type="button">Open</button>
+            <button id="browserSearch" class="action-btn" type="button">Search</button>
+            <button id="browserHome" class="action-btn" type="button">Home</button>
+          </div>
+          <div id="browserQuicklinks" class="browser-quicklinks"></div>
+        </div>
+
+        <article class="reader-card">
+          <div class="reader-head">
+            <div>
+              <p class="panel-label">Reader</p>
+              <h1 class="reader-title" id="readerTitle">Loading</h1>
+              <p class="reader-summary" id="readerSummary"></p>
+            </div>
+            <div id="readerMeta" class="reader-meta"></div>
+          </div>
+
+          <div id="readerSections" class="reader-sections"></div>
+
+          <div style="margin-top: 16px;">
+            <p class="panel-label">Links</p>
+            <div id="readerLinks" class="reader-links"></div>
+          </div>
+        </article>
+      </section>
+
+      <aside class="side-stack">
+        <div class="side-card">
+          <div class="panel-label">Quote</div>
+          <h3 id="quoteTitle">AAPL</h3>
+          <div id="browserQuote" class="browser-quote-grid"></div>
+        </div>
+
+        <div class="side-card">
+          <div class="panel-label">Search results</div>
+          <div id="browserSearchResults" class="browser-search-items"></div>
+        </div>
+
+        <div class="side-card">
+          <div class="panel-label">Suggested</div>
+          <div id="browserSuggestions" class="terminal-help"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./site-shell.js"></script>
+    <script src="./market-core.js"></script>
+    <script src="./live-market.js"></script>
+    <script src="./browser-page.js"></script>
+    <script>NostrixShell.registerSW()</script>
+  </body>
+</html>

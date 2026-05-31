@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./nostrix-icon.svg" />
+    <link rel="apple-touch-icon" href="./nostrix-icon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Nostrix Stock Engine</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img class="brand-mark" src="./nostrix-icon.svg" alt="N" />
+          <div>
+            <div class="brand-title">Nostrix</div>
+            <div class="brand-subtitle">Stock intelligence terminal</div>
+          </div>
+        </div>
+
+        <div class="sidebar-panel">
+          <div class="panel-label">Coverage</div>
+          <div class="coverage-grid">
+            <div>
+              <strong>1,000</strong>
+              <span>modeled companies</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>news sentry</span>
+            </div>
+            <div>
+              <strong>81</strong>
+              <span>agency signals</span>
+            </div>
+            <div>
+              <strong>Deep</strong>
+              <span>supplier graph</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-view="overview">Overview</button>
+          <button class="nav-item" data-view="news">News</button>
+          <button class="nav-item" data-view="network">Networks</button>
+          <button class="nav-item" data-view="private">Private Markets</button>
+        </nav>
+
+        <div class="sidebar-panel stack">
+          <div class="panel-label">Pages</div>
+          <div class="site-nav">
+            <a class="site-link" href="./chart.html">Full chart</a>
+            <a class="site-link" href="./markets.html">Markets</a>
+            <a class="site-link" href="./screener.html">Screener</a>
+            <a class="site-link" href="./world-watch.html">World Watch</a>
+            <a class="site-link" href="./fundamentals.html">Fundamentals</a>
+            <a class="site-link" href="./news-hub.html">News Hub</a>
+            <a class="site-link" href="./commodities.html">Commodities</a>
+            <a class="site-link" href="./browser.html">Browser</a>
+            <a class="site-link" href="./terminal.html">Terminal</a>
+            <a class="site-link" href="./paper.html">Paper trade</a>
+          </div>
+        </div>
+
+        <div class="sidebar-panel stack">
+          <div class="panel-label">Themes</div>
+          <div id="themeSwitcher" class="theme-switcher">
+            <button class="theme-chip active" data-theme="midnight">Midnight</button>
+            <button class="theme-chip" data-theme="aurora">Aurora</button>
+            <button class="theme-chip" data-theme="graphite">Graphite</button>
+            <button class="theme-chip" data-theme="emerald">Emerald</button>
+            <button class="theme-chip" data-theme="sunset">Sunset</button>
+            <button class="theme-chip" data-theme="ocean">Ocean</button>
+            <button class="theme-chip" data-theme="slate">Slate</button>
+            <button class="theme-chip" data-theme="crimson">Crimson</button>
+            <button class="theme-chip" data-theme="royal">Royal</button>
+            <button class="theme-chip" data-theme="forest">Forest</button>
+            <button class="theme-chip" data-theme="cyber">Cyber</button>
+          </div>
+        </div>
+
+        <div class="sidebar-panel stack">
+          <div class="panel-label">Watchlist</div>
+          <div id="watchlist" class="watchlist"></div>
+        </div>
+
+        <div class="sidebar-panel footer-note">
+          Live price surfaces are wired through the local API proxy. News, filings, and graph feeds can be connected next.
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Premium market command center</p>
+            <h1>Catch up on movers, investments, private markets, and the companies around them.</h1>
+            <p class="hero-text">
+              Search any ticker, inspect price action, read ranked news, see supplier and buyer dependencies,
+              and track which government agencies have the strongest interest.
+            </p>
+            <form id="searchForm" class="search-bar">
+              <input id="tickerSearch" type="text" placeholder="Search ticker, company, or keyword" autocomplete="off" />
+              <button type="submit">Inspect</button>
+            </form>
+            <div class="search-hints" id="searchHints"></div>
+          </div>
+
+          <div class="hero-side">
+            <div class="hero-card">
+              <div class="panel-label">Today</div>
+              <div class="hero-stat">
+                <strong id="selectedPrice">$0.00</strong>
+                <span id="selectedChange">+0.00%</span>
+              </div>
+              <div class="hero-meta">
+                <div>
+                  <span>Selected ticker</span>
+                  <strong id="selectedTicker">AAPL</strong>
+                </div>
+                <div>
+                  <span>Sector</span>
+                  <strong id="selectedSector">Technology</strong>
+                </div>
+                <div>
+                  <span>Market cap</span>
+                  <strong id="selectedCap">$0B</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-card accent">
+              <div class="panel-label">Signal mix</div>
+              <div id="signalBars" class="signal-bars"></div>
+            </div>
+
+            <div class="hero-card" id="sentimentCard">
+              <div class="panel-label">Market sentiment</div>
+              <div id="marketSentiment" class="sentiment-display">
+                <div class="sentiment-gauge">
+                  <div class="sentiment-fill" id="sentimentFill" style="width:50%"></div>
+                </div>
+                <div class="sentiment-labels">
+                  <span>Bearish</span>
+                  <strong id="sentimentValue">Neutral</strong>
+                  <span>Bullish</span>
+                </div>
+              </div>
+              <div id="sentimentAction" class="sentiment-action"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="summary-row">
+          <article class="mini-card">
+            <span class="panel-label">Top movers</span>
+            <strong id="moversCount">0</strong>
+            <p>Momentum leaders across the modeled universe.</p>
+          </article>
+          <article class="mini-card">
+            <span class="panel-label">News edge</span>
+            <strong id="newsCount">0</strong>
+            <p>Ranked items by relevance, sentiment, and market sensitivity.</p>
+          </article>
+          <article class="mini-card">
+            <span class="panel-label">Private market</span>
+            <strong id="privateCount">0</strong>
+            <p>Late-stage, secondary, and strategic investment signals.</p>
+          </article>
+          <article class="mini-card">
+            <span class="panel-label">Agency watch</span>
+            <strong id="agencyCount">0</strong>
+            <p>Regulatory and government attention mapped by sector.</p>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel large" id="overviewPanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Top movers</p>
+                <h2>Momentum board</h2>
+              </div>
+              <button id="shuffleMovers" class="ghost-button">Refresh rank</button>
+            </div>
+            <div id="topMovers" class="movers-list"></div>
+          </article>
+
+          <article class="panel" id="marketPanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Graph</p>
+                <h2>Price, comparison, and volume pulse</h2>
+              </div>
+              <div class="chart-controls">
+                <div class="toggle-group" id="chartRange">
+                  <button class="toggle active" data-range="1M">1M</button>
+                  <button class="toggle" data-range="6M">6M</button>
+                  <button class="toggle" data-range="1Y">1Y</button>
+                </div>
+                <label class="control-select">
+                  <span>Compare</span>
+                  <select id="compareSelect">
+                    <option value="SPY">S&P 500</option>
+                    <option value="QQQ">Nasdaq 100</option>
+                    <option value="SECTOR">Sector benchmark</option>
+                    <option value="PEER">Peer company</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <svg id="priceChart" viewBox="0 0 680 280" role="img" aria-label="Price chart"></svg>
+            <div id="comparisonIndicators" class="comparison-indicators"></div>
+            <svg id="comparisonChart" viewBox="0 0 680 220" role="img" aria-label="Comparison chart"></svg>
+            <svg id="volumeChart" viewBox="0 0 680 150" role="img" aria-label="Volume chart"></svg>
+          </article>
+
+          <article class="panel" id="networkPanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Dependencies</p>
+                <h2>Suppliers, buyers, and exposure graph</h2>
+              </div>
+            </div>
+            <svg id="relationshipGraph" viewBox="0 0 680 340" role="img" aria-label="Relationship graph"></svg>
+            <div class="graph-legend">
+              <span><i class="legend-dot supplier"></i>Suppliers</span>
+              <span><i class="legend-dot company"></i>Company</span>
+              <span><i class="legend-dot buyer"></i>Buyers</span>
+              <span><i class="legend-dot agency"></i>Agencies</span>
+            </div>
+          </article>
+
+          <article class="panel" id="detailPanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Ticker</p>
+                <h2 id="detailName">Apple Inc.</h2>
+              </div>
+              <div class="pill-row" id="detailPills"></div>
+            </div>
+            <div id="detailActionSignal" class="action-signal-box"></div>
+            <div class="detail-grid">
+              <div class="detail-stat">
+                <span>Price</span>
+                <strong id="detailPrice">$0.00</strong>
+              </div>
+              <div class="detail-stat">
+                <span>Day change</span>
+                <strong id="detailChange">+0.00%</strong>
+              </div>
+              <div class="detail-stat">
+                <span>Volume</span>
+                <strong id="detailVolume">0</strong>
+              </div>
+              <div class="detail-stat">
+                <span>Beta</span>
+                <strong id="detailBeta">0.00</strong>
+              </div>
+            </div>
+            <div id="detailIndicators" class="indicator-grid"></div>
+            <div class="detail-copy" id="detailSummary"></div>
+          </article>
+
+          <article class="panel" id="newsPanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">News</p>
+                <h2>Ranked news intelligence</h2>
+              </div>
+            </div>
+            <div id="newsFeed" class="news-feed"></div>
+          </article>
+
+          <article class="panel" id="agencyPanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Government</p>
+                <h2>Agency interest</h2>
+              </div>
+            </div>
+            <div id="agencyFeed" class="agency-feed"></div>
+          </article>
+
+          <article class="panel" id="privatePanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Private market</p>
+                <h2>Capital and strategic deals</h2>
+              </div>
+            </div>
+            <div id="privateFeed" class="private-feed"></div>
+          </article>
+
+          <article class="panel" id="watchlistManagerPanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Lists</p>
+                <h2>Smart watchlist manager</h2>
+              </div>
+              <div class="toolbar-group" style="gap:6px">
+                <select id="wlListSelector" class="toolbar-select" style="width:auto;min-width:80px"></select>
+                <button id="wlAddList" class="ghost-button" title="New list">+</button>
+                <button id="wlDelList" class="ghost-button" title="Delete list">&times;</button>
+              </div>
+            </div>
+            <div class="wl-body">
+              <div class="wl-input-row">
+                <input id="wlInput" class="toolbar-input" type="text" placeholder="Add ticker (e.g. AAPL)" style="flex:1" />
+                <button id="wlAddBtn" class="site-link" type="button">Add</button>
+              </div>
+              <div id="wlItems" class="wl-items"></div>
+            </div>
+          </article>
+
+          <article class="panel" id="alertsPanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Alerts</p>
+                <h2>Price alerts</h2>
+              </div>
+              <button id="alertClearAll" class="ghost-button">Clear all</button>
+            </div>
+            <div class="alerts-body">
+              <div class="wl-input-row">
+                <input id="alertTicker" class="toolbar-input" type="text" placeholder="Ticker" style="width:80px" />
+                <input id="alertPrice" class="toolbar-input" type="text" placeholder="Price" style="width:80px" />
+                <select id="alertDir" class="toolbar-select" style="width:auto;min-width:70px">
+                  <option value="above">Above</option>
+                  <option value="below">Below</option>
+                </select>
+                <button id="alertAddBtn" class="site-link" type="button">Set alert</button>
+              </div>
+              <div id="alertList" class="alert-list"></div>
+              <div id="alertLog" class="alert-log"></div>
+            </div>
+          </article>
+
+          <article class="panel" id="sectorPanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Sectors</p>
+                <h2>Sector performance</h2>
+              </div>
+            </div>
+            <div id="sectorGrid" class="sector-grid"></div>
+          </article>
+
+          <article class="panel" id="portfolioPanel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-label">Portfolio</p>
+                <h2>Quick portfolio tracker</h2>
+              </div>
+              <button id="pfClear" class="ghost-button">Clear all</button>
+            </div>
+            <div class="pf-body">
+              <div class="wl-input-row">
+                <input id="pfTicker" class="toolbar-input" type="text" placeholder="Ticker" style="width:80px" />
+                <input id="pfShares" class="toolbar-input" type="text" placeholder="Shares" style="width:70px" />
+                <input id="pfAvgPrice" class="toolbar-input" type="text" placeholder="Avg price" style="width:90px" />
+                <button id="pfAddBtn" class="site-link" type="button">Add position</button>
+              </div>
+              <div id="pfSummary" class="pf-summary"></div>
+              <div id="pfHoldings" class="pf-holdings"></div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./site-shell.js"></script>
+    <script src="./live-market.js"></script>
+    <script src="./app.js"></script>
+    <script>NostrixShell.registerSW()</script>
+  </body>
+</html>

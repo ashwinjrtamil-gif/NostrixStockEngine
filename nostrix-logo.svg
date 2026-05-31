@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 512" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78f0c2"/>
+      <stop offset="100%" stop-color="#3a9bd5"/>
+    </linearGradient>
+  </defs>
+  <!-- icon mark -->
+  <rect x="20" y="56" width="368" height="400" rx="64" fill="#151c28" stroke="url(#g)" stroke-width="4"/>
+  <rect x="64" y="290" width="52" height="106" rx="8" fill="#78f0c2" opacity="0.9"/>
+  <rect x="144" y="186" width="52" height="210" rx="8" fill="#3a9bd5" opacity="0.8"/>
+  <rect x="224" y="236" width="52" height="160" rx="8" fill="#78f0c2" opacity="0.7"/>
+  <rect x="304" y="128" width="52" height="268" rx="8" fill="#3a9bd5" opacity="0.9"/>
+  <line x1="90" y1="260" x2="90" y2="290" stroke="#78f0c2" stroke-width="5" stroke-linecap="round"/>
+  <line x1="170" y1="150" x2="170" y2="186" stroke="#3a9bd5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="250" y1="200" x2="250" y2="236" stroke="#78f0c2" stroke-width="5" stroke-linecap="round"/>
+  <line x1="330" y1="90" x2="330" y2="128" stroke="#3a9bd5" stroke-width="5" stroke-linecap="round"/>
+  <!-- text -->
+  <text x="440" y="260" font-family="system-ui,-apple-system,sans-serif" font-size="196" font-weight="700" fill="white">Nostrix</text>
+  <text x="444" y="360" font-family="system-ui,-apple-system,sans-serif" font-size="52" fill="#78f0c2" letter-spacing="0.3em">STOCK INTELLIGENCE</text>
+</svg>

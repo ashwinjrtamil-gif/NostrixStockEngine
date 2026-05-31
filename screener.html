@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./nostrix-icon.svg" />
+    <link rel="apple-touch-icon" href="./nostrix-icon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Nostrix | Screener</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="page-shell">
+    <header class="site-topbar">
+      <div class="brand">
+        <img class="brand-mark" src="./nostrix-icon.svg" alt="N" />
+        <div>
+          <div class="brand-title">Nostrix</div>
+          <div class="brand-subtitle">Dynamic screener</div>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a class="site-link" data-nav-link href="./index.html">Dashboard</a>
+        <a class="site-link" data-nav-link href="./chart.html">Chart</a>
+        <a class="site-link" data-nav-link href="./markets.html">Markets</a>
+        <a class="site-link" data-nav-link href="./screener.html">Screener</a>
+        <a class="site-link" data-nav-link href="./world-watch.html">World Watch</a>
+        <a class="site-link" data-nav-link href="./fundamentals.html">Fundamentals</a>
+        <a class="site-link" data-nav-link href="./news-hub.html">News Hub</a>
+        <a class="site-link" data-nav-link href="./commodities.html">Commodities</a>
+        <a class="site-link" data-nav-link href="./browser.html">Browser</a>
+        <a class="site-link" data-nav-link href="./terminal.html">Terminal</a>
+        <a class="site-link" data-nav-link href="./paper.html">Paper trade</a>
+        <button class="site-link" data-theme-btn title="Cycle theme" style="cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,0.03);color:var(--text);font-size:0.85rem;padding:6px 10px;border-radius:10px;">Theme</button>
+      </nav>
+    </header>
+
+    <main class="screener-layout">
+      <aside class="workspace-panel screener-sidebar">
+        <div class="workspace-toolbar">
+          <div class="toolbar-group">
+            <input id="screenerSearch" class="toolbar-input" type="text" placeholder="Search ticker, company, sector, or keyword" />
+            <button id="screenerSearchButton" class="site-link" type="button">Scan</button>
+          </div>
+          <div class="toolbar-group">
+            <button id="screenerTheme" class="site-link" type="button">Theme</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group screener-filter-row">
+          <label class="control-select">
+            <span>Asset</span>
+            <select id="assetFilter">
+              <option value="all">All assets</option>
+              <option value="equity">Equities</option>
+              <option value="currency">Currencies</option>
+              <option value="commodity">Commodities</option>
+            </select>
+          </label>
+          <label class="control-select">
+            <span>Sector</span>
+            <select id="sectorFilter"></select>
+          </label>
+        </div>
+
+        <div class="reader-section">
+          <h4>Live search hits</h4>
+          <div id="searchQuoteResults" class="search-result-list"></div>
+          <div id="searchNewsResults" class="search-result-list"></div>
+        </div>
+
+        <div class="reader-section">
+          <h4>Top 10 fields</h4>
+          <div id="topFields" class="asset-list"></div>
+        </div>
+
+        <div class="reader-section">
+          <h4>Universe</h4>
+          <div class="universe-grid screener-universe-grid">
+            <div>
+              <span class="panel-label">Equities</span>
+              <div id="equityList" class="asset-list"></div>
+            </div>
+            <div>
+              <span class="panel-label">Currencies</span>
+              <div id="currencyList" class="asset-list"></div>
+            </div>
+            <div>
+              <span class="panel-label">Commodities</span>
+              <div id="commodityList" class="asset-list"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="workspace-panel screener-center">
+        <div class="workspace-toolbar">
+          <div>
+            <div class="panel-label">Selected</div>
+            <h2 id="selectedTitle" class="screener-title">AAPL</h2>
+            <div id="selectedMeta" class="screener-meta"></div>
+          </div>
+          <div class="toolbar-group layout-switcher">
+            <button class="site-link" type="button" data-layout="grid">Grid</button>
+            <button class="site-link" type="button" data-layout="chart">Chart full</button>
+            <button class="site-link" type="button" data-layout="screener">Screener full</button>
+            <button class="site-link" type="button" data-layout="insights">Insights full</button>
+          </div>
+        </div>
+
+        <div class="workspace-toolbar screener-analysis-toolbar">
+          <div class="toolbar-group">
+            <div id="rangeButtons" class="toggle-group"></div>
+          </div>
+          <div class="toolbar-group">
+            <label class="control-select">
+              <span>Compare</span>
+              <select id="compareMode">
+                <option value="SPY">S&P 500</option>
+                <option value="QQQ">Nasdaq 100</option>
+                <option value="DIA">Dow Jones</option>
+                <option value="SECTOR">Sector peers</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="compareChips" class="compare-picker"></div>
+        <div id="indicatorPicker" class="indicator-picker"></div>
+
+        <div class="analysis-stage">
+          <div class="analysis-card analysis-card-wide">
+            <div class="analysis-card-head">
+              <div>
+                <div class="panel-label">Candlestick</div>
+                <h3>Price action and overlays</h3>
+              </div>
+              <button id="focusChart" class="site-link" type="button">Focus chart</button>
+            </div>
+            <svg id="candlestickChart" viewBox="0 0 1180 420" role="img" aria-label="Candlestick chart"></svg>
+          </div>
+
+          <div class="analysis-card analysis-card-grid">
+            <div class="analysis-mini">
+              <div class="panel-label">Comparison</div>
+              <div id="comparisonIndicators" class="comparison-indicators"></div>
+              <svg id="comparisonChart" viewBox="0 0 1180 250" role="img" aria-label="Comparison chart"></svg>
+            </div>
+            <div class="analysis-mini">
+              <div class="panel-label">Volume</div>
+              <svg id="volumeChart" viewBox="0 0 1180 190" role="img" aria-label="Volume chart"></svg>
+            </div>
+          </div>
+
+          <div class="analysis-card">
+            <div class="analysis-card-head">
+              <div>
+                <div class="panel-label">Narrative</div>
+                <h3>Power read</h3>
+              </div>
+              <button id="resetLayout" class="site-link" type="button">Reset layout</button>
+            </div>
+            <div id="analysisNarrative" class="reader-section"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="workspace-panel screener-right">
+        <div class="side-stack">
+          <div class="side-card">
+            <div class="panel-label">Snapshot</div>
+            <h3 id="detailName">AAPL</h3>
+            <div id="detailPills" class="pill-row"></div>
+            <div id="detailMetrics" class="metric-grid"></div>
+          </div>
+
+          <div class="side-card">
+            <div class="panel-label">Selected indicators</div>
+            <div id="indicatorSummary" class="metric-grid"></div>
+          </div>
+
+          <div class="side-card">
+            <div class="panel-label">Related network</div>
+            <svg id="relationshipGraph" viewBox="0 0 340 280" role="img" aria-label="Related network graph"></svg>
+          </div>
+
+          <div class="side-card">
+            <div class="panel-label">Agency watch</div>
+            <div id="agencyFeed" class="indicator-stack"></div>
+          </div>
+
+          <div class="side-card">
+            <div class="panel-label">Search feed</div>
+            <div id="newsFeed" class="reader-sections"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./site-shell.js"></script>
+    <script src="./market-core.js"></script>
+    <script src="./live-market.js"></script>
+    <script src="./screener-page.js"></script>
+    <script>NostrixShell.registerSW()</script>
+  </body>
+</html>

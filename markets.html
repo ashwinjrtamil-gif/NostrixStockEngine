@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./nostrix-icon.svg" />
+    <link rel="apple-touch-icon" href="./nostrix-icon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Nostrix | Markets</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="page-shell">
+    <header class="site-topbar">
+      <div class="brand">
+        <img class="brand-mark" src="./nostrix-icon.svg" alt="N" />
+        <div>
+          <div class="brand-title">Nostrix</div>
+          <div class="brand-subtitle">Markets universe</div>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a class="site-link" data-nav-link href="./index.html">Dashboard</a>
+        <a class="site-link" data-nav-link href="./chart.html">Chart</a>
+        <a class="site-link" data-nav-link href="./markets.html">Markets</a>
+        <a class="site-link" data-nav-link href="./screener.html">Screener</a>
+        <a class="site-link" data-nav-link href="./world-watch.html">World Watch</a>
+        <a class="site-link" data-nav-link href="./fundamentals.html">Fundamentals</a>
+        <a class="site-link" data-nav-link href="./news-hub.html">News Hub</a>
+        <a class="site-link" data-nav-link href="./commodities.html">Commodities</a>
+        <a class="site-link" data-nav-link href="./browser.html">Browser</a>
+        <a class="site-link" data-nav-link href="./terminal.html">Terminal</a>
+        <a class="site-link" data-nav-link href="./paper.html">Paper trade</a>
+        <button class="site-link" data-theme-btn title="Cycle theme" style="cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,0.03);color:var(--text);font-size:0.85rem;padding:6px 10px;border-radius:10px;">Theme</button>
+      </nav>
+    </header>
+
+    <main class="page-body">
+      <section class="universe-panel paper-panel" style="grid-column: 1 / -1;">
+        <div class="universe-toolbar">
+          <div class="toolbar-group">
+            <input id="marketSearch" class="toolbar-input" type="text" placeholder="Search equity, currency, or commodity" />
+            <button id="marketTheme" class="site-link" type="button">Theme</button>
+          </div>
+          <div class="toolbar-group">
+            <span class="site-pill">Top 10 fields</span>
+            <span class="site-pill">All tickers</span>
+            <span class="site-pill">Currencies</span>
+            <span class="site-pill">Commodities</span>
+          </div>
+        </div>
+
+        <div class="universe-grid">
+          <div class="field-card">
+            <h3>Top 10 fields</h3>
+            <div id="fieldGrid" class="asset-list"></div>
+          </div>
+
+          <div class="field-card">
+            <h3>Equities</h3>
+            <div id="equityList" class="asset-list"></div>
+          </div>
+
+          <div class="field-card">
+            <h3>Currencies</h3>
+            <div id="currencyList" class="asset-list"></div>
+          </div>
+
+          <div class="field-card">
+            <h3>Commodities</h3>
+            <div id="commodityList" class="asset-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./site-shell.js"></script>
+    <script src="./market-core.js"></script>
+    <script src="./markets-page.js"></script>
+    <script>NostrixShell.registerSW()</script>
+  </body>
+</html>

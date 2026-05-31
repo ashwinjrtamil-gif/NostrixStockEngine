@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./nostrix-icon.svg" />
+    <link rel="apple-touch-icon" href="./nostrix-icon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Nostrix | News Hub</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="page-shell">
+    <header class="site-topbar">
+      <div class="brand">
+        <img class="brand-mark" src="./nostrix-icon.svg" alt="N" />
+        <div>
+          <div class="brand-title">Nostrix</div>
+          <div class="brand-subtitle">High-res news intelligence</div>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a class="site-link" data-nav-link href="./index.html">Dashboard</a>
+        <a class="site-link" data-nav-link href="./chart.html">Chart</a>
+        <a class="site-link" data-nav-link href="./markets.html">Markets</a>
+        <a class="site-link" data-nav-link href="./screener.html">Screener</a>
+        <a class="site-link" data-nav-link href="./world-watch.html">World Watch</a>
+        <a class="site-link" data-nav-link href="./fundamentals.html">Fundamentals</a>
+        <a class="site-link" data-nav-link href="./news-hub.html">News Hub</a>
+        <a class="site-link" data-nav-link href="./commodities.html">Commodities</a>
+        <a class="site-link" data-nav-link href="./browser.html">Browser</a>
+        <a class="site-link" data-nav-link href="./terminal.html">Terminal</a>
+        <a class="site-link" data-nav-link href="./paper.html">Paper</a>
+        <button class="site-link" data-theme-btn title="Cycle theme" style="cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,0.03);color:var(--text);font-size:0.85rem;padding:6px 10px;border-radius:10px;">Theme</button>
+      </nav>
+    </header>
+
+    <main class="nh-layout">
+      <aside class="nh-sidebar">
+        <div class="nh-search-block">
+          <input id="nhSearch" class="toolbar-input" type="text" placeholder="Ticker, keyword, sector..." />
+          <button id="nhSearchBtn" class="site-link" type="button">Search</button>
+        </div>
+        <div class="nh-side-section">
+          <div class="panel-label">Quick filters</div>
+          <div class="nh-filter-row">
+            <select id="nhSectorFilter" class="toolbar-select"></select>
+            <select id="nhSentimentFilter" class="toolbar-select">
+              <option value="all">All sentiment</option>
+              <option value="positive">Positive</option>
+              <option value="neutral">Neutral</option>
+              <option value="negative">Negative</option>
+            </select>
+          </div>
+        </div>
+        <div class="nh-side-section">
+          <div class="panel-label">Trending topics</div>
+          <div id="nhTopics" class="nh-topics"></div>
+        </div>
+        <div class="nh-side-section">
+          <div class="panel-label">Active tickers</div>
+          <div id="nhActiveTickers" class="nh-active-list"></div>
+        </div>
+      </aside>
+
+      <section class="nh-main">
+        <div class="nh-header">
+          <div>
+            <h1>News intelligence</h1>
+            <span class="ww-exchange-meta" id="nhResultCount">Live feed from modeled universe</span>
+          </div>
+          <div class="toolbar-group">
+            <select id="nhSourceFilter" class="toolbar-select">
+              <option value="all">All sources</option>
+              <option value="Bloomberg">Bloomberg</option>
+              <option value="Reuters">Reuters</option>
+              <option value="FT">Financial Times</option>
+              <option value="WSJ">Wall Street Journal</option>
+              <option value="The Information">The Information</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="nhFeed" class="nh-feed"></div>
+      </section>
+    </main>
+
+    <script src="./site-shell.js"></script>
+    <script src="./market-core.js"></script>
+    <script src="./live-market.js"></script>
+    <script src="./news-hub-page.js"></script>
+    <script>NostrixShell.registerSW()</script>
+  </body>
+</html>
